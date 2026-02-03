@@ -44,7 +44,7 @@ Complete CFP system for managing speaker submissions.
 
 ### Deliverables
 
-- [ ] CFP data model (Talk, Speaker, Category, Format)
+- [x] CFP data model (Talk, Speaker, Category, Format)
 - [ ] Speaker submission form
 - [ ] Admin dashboard for proposals
 - [ ] Review system (ratings, comments)

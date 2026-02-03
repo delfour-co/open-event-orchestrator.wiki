@@ -14,6 +14,10 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 - [API Reference](API-Reference)
 - [Roadmap](Roadmap)
 
+## Feature Documentation
+
+- [CFP (Call for Papers)](CFP) — Data model, status workflow, validation
+
 ## Features
 
 | Feature | Description |
