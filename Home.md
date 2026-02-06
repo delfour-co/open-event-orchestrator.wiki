@@ -4,7 +4,7 @@ Welcome to the Open Event Orchestrator wiki!
 
 ## What is OEO?
 
-Open Event Orchestrator is an **all-in-one open-source platform** for managing conferences, meetups, and community events. It provides CFP management, scheduling, ticketing, and CRM — all unified in one place.
+Open Event Orchestrator is an **all-in-one open-source platform** for managing conferences, meetups, and community events. It provides CFP management, scheduling, ticketing, CRM, and budget tracking — all unified in one place.
 
 ## Quick Links
 
@@ -16,17 +16,28 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 
 ## Feature Documentation
 
-- [CFP (Call for Papers)](CFP) — Data model, status workflow, validation
+- [CFP (Call for Papers)](CFP) — Speaker submissions, reviews, notifications
 
 ## Features
 
-| Feature | Description |
-|---------|-------------|
-| **CFP** | Call for Papers management with reviews and notifications |
-| **Planning** | Drag-and-drop schedule builder |
-| **Ticketing** | Ticket sales, registrations, and check-in |
-| **CRM** | Contact management across events |
-| **API** | Headless REST API for integrations |
+| Feature | Description | Status |
+|---------|-------------|--------|
+| **CFP** | Call for Papers with reviews and speaker portal | Complete |
+| **Planning** | Schedule builder with rooms, tracks, and sessions | Complete |
+| **Ticketing** | Ticket sales, Stripe payments, QR check-in | Complete |
+| **CRM** | Contact management, segments, email campaigns | Complete |
+| **Budget** | Expense tracking, quotes, invoices, reimbursements | Complete |
+| **Journal** | Financial audit trail with export | Complete |
+| **Sponsoring** | Sponsor packages and benefits | Planned |
+| **API** | REST API for integrations | Planned |
+
+## Current Version
+
+**v0.7.0** — Financial Journal
+
+- Automatic logging of all financial operations
+- Journal viewer with filters and search
+- Export to CSV and PDF
 
 ## Tech Stack
 

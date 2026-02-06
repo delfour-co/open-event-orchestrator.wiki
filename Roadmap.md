@@ -7,11 +7,14 @@ Open Event Orchestrator is developed in phases. Each phase delivers a complete, 
 | Phase | Name | Status |
 |-------|------|--------|
 | 0 | Foundations | Complete |
-| 1 | CFP | In Progress |
-| 2 | Planning | Planned |
-| 3 | Ticketing | Planned |
-| 4 | CRM | Planned |
-| 5 | API | Planned |
+| 1 | CFP | Complete |
+| 2 | Planning | Complete |
+| 3 | Ticketing | Complete |
+| 4 | CRM | Complete |
+| 5 | Budget & Finance | Complete |
+| 6 | Financial Journal | Complete |
+| 7 | Sponsoring | Planned |
+| 8 | API | Planned |
 
 ---
 
@@ -38,89 +41,145 @@ Setup the technical foundation for the project.
 
 ## Phase 1 — CFP (Call for Papers)
 
-**Status:** In Progress
+**Status:** Complete
 
 Complete CFP system for managing speaker submissions.
 
 ### Deliverables
 
 - [x] CFP data model (Talk, Speaker, Category, Format)
-- [ ] Speaker submission form
-- [ ] Admin dashboard for proposals
-- [ ] Review system (ratings, comments)
-- [ ] Email notifications
-- [ ] CFP configuration (dates, categories)
-
-### Issues
-
-See [Phase 1 Milestone](https://github.com/delfour-co/open-event-orchestrator/milestone/2)
+- [x] Speaker submission form
+- [x] Admin dashboard for proposals
+- [x] Review system (ratings, comments)
+- [x] Email notifications
+- [x] CFP configuration (dates, categories)
+- [x] Speaker portal with token-based auth
 
 ---
 
 ## Phase 2 — Planning
 
-**Status:** Planned
+**Status:** Complete
 
-Schedule management with drag-and-drop interface.
+Schedule management with room and track support.
 
 ### Deliverables
 
-- [ ] Planning data model (Session, Room, Slot, Track)
-- [ ] Drag-and-drop scheduler
-- [ ] Room and track management
-- [ ] Public schedule view
-- [ ] Export (iCal, JSON)
-
-### Issues
-
-See [Phase 2 Milestone](https://github.com/delfour-co/open-event-orchestrator/milestone/3)
+- [x] Planning data model (Session, Room, Slot, Track)
+- [x] Room and track management with equipment
+- [x] Slot management with overlap prevention
+- [x] Session creation from accepted talks
+- [x] Staff assignments to rooms
+- [x] Schedule view by room and track
+- [x] Public schedule view
+- [x] Export (iCal, JSON, PDF)
 
 ---
 
 ## Phase 3 — Ticketing
 
-**Status:** Planned
+**Status:** Complete
 
 Ticket sales, registrations, and check-in.
 
 ### Deliverables
 
-- [ ] Ticketing data model (TicketType, Order, Participant)
-- [ ] Ticket configuration
-- [ ] Checkout flow
-- [ ] Stripe integration
-- [ ] QR code generation
-- [ ] Check-in scanner
-- [ ] Participant dashboard
-
-### Issues
-
-See [Phase 3 Milestone](https://github.com/delfour-co/open-event-orchestrator/milestone/4)
+- [x] Ticketing data model (TicketType, Order, Participant)
+- [x] Ticket type configuration
+- [x] Checkout flow with attendee forms
+- [x] Stripe integration for paid tickets
+- [x] QR code ticket generation
+- [x] Check-in scanner
+- [x] Participant dashboard with stats
+- [x] Order management (cancel, refund)
+- [x] Email notifications
 
 ---
 
 ## Phase 4 — CRM
 
-**Status:** Planned
+**Status:** Complete
 
-Contact management, GDPR compliance, and emailing.
+Contact management, GDPR compliance, and email campaigns.
 
 ### Deliverables
 
-- [ ] Unified contact model
-- [ ] GDPR consent management
-- [ ] Contact list and profiles
-- [ ] Segmentation
-- [ ] Email campaigns
-- [ ] Import/Export
-
-### Issues
-
-See [Phase 4 Milestone](https://github.com/delfour-co/open-event-orchestrator/milestone/5)
+- [x] Unified contact model scoped per event
+- [x] Auto-sync from CFP speakers and Billing attendees
+- [x] CSV import with merge/skip/overwrite
+- [x] CSV export with field selection
+- [x] Dynamic segments with rules
+- [x] Email campaigns (create, edit, send, schedule)
+- [x] Email templates with variables
+- [x] GDPR consent management
+- [x] One-click unsubscribe
 
 ---
 
-## Phase 5 — API
+## Phase 5 — Budget & Finance
+
+**Status:** Complete
+
+Budget tracking, quotes, invoices, and speaker reimbursements.
+
+### Deliverables
+
+- [x] Budget model per edition (categories, transactions)
+- [x] Budget dashboard with stats and visualization
+- [x] Category management with planned amounts
+- [x] Transaction tracking (expense/income, status)
+- [x] Quotes management with line items
+- [x] Quote workflow (draft → sent → accepted/rejected)
+- [x] Convert quote to transaction
+- [x] Invoice file attachments
+- [x] Speaker reimbursement portal
+- [x] Reimbursement review workflow (approve/reject/mark paid)
+- [x] CSV export for accounting
+
+---
+
+## Phase 6 — Financial Journal
+
+**Status:** Complete (v0.7.0)
+
+Audit trail for all financial operations.
+
+### Deliverables
+
+- [x] Financial audit log model (immutable)
+- [x] Automatic logging of all financial operations
+- [x] Journal viewer with filters and search
+- [x] Detail dialog with old/new values
+- [x] Export journal to CSV and PDF
+
+### Logged Operations
+
+- Transactions: create, update, delete, status_change
+- Quotes: create, update, send, accept, reject, convert
+- Invoices: create, delete
+- Reimbursements: submit, approve, reject, mark_paid
+- Categories: create, update, delete
+- Budget: create, update, status_change
+
+---
+
+## Phase 7 — Sponsoring
+
+**Status:** Planned
+
+Sponsor management and packages.
+
+### Deliverables
+
+- [ ] Sponsor model (sponsors, packages, benefits)
+- [ ] Sponsor dashboard with pipeline
+- [ ] Sponsoring packages configuration
+- [ ] Public sponsors page
+- [ ] Sponsor portal
+
+---
+
+## Phase 8 — API
 
 **Status:** Planned
 
@@ -133,10 +192,6 @@ Public REST API for integrations.
 - [ ] OpenAPI documentation
 - [ ] Embeddable widgets
 - [ ] Outgoing webhooks
-
-### Issues
-
-See [Phase 5 Milestone](https://github.com/delfour-co/open-event-orchestrator/milestone/6)
 
 ---
 
