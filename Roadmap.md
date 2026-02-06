@@ -13,8 +13,9 @@ Open Event Orchestrator is developed in phases. Each phase delivers a complete, 
 | 4 | CRM | Complete |
 | 5 | Budget & Finance | Complete |
 | 6 | Financial Journal | Complete |
-| 7 | Sponsoring | Planned |
+| 7 | Sponsoring | Complete |
 | 8 | API | Planned |
+| 9 | CRM & Emails v2 | Planned |
 
 ---
 
@@ -165,17 +166,29 @@ Audit trail for all financial operations.
 
 ## Phase 7 — Sponsoring
 
-**Status:** Planned
+**Status:** Complete (v0.8.0)
 
-Sponsor management and packages.
+Sponsor management, packages, and portal.
 
 ### Deliverables
 
-- [ ] Sponsor model (sponsors, packages, benefits)
-- [ ] Sponsor dashboard with pipeline
-- [ ] Sponsoring packages configuration
-- [ ] Public sponsors page
-- [ ] Sponsor portal
+- [x] Sponsor model (sponsors, packages, edition_sponsors)
+- [x] Sponsor dashboard with pipeline view
+- [x] Sponsoring packages with tiers and benefits
+- [x] Sponsor status workflow (prospect → confirmed)
+- [x] Public sponsors page (grouped by tier)
+- [x] Sponsor portal with token-based access
+- [x] Team members management per edition
+- [x] E2E tests (445 tests passing)
+
+### Pipeline Statuses
+
+- `prospect` — Potential sponsor identified
+- `contacted` — Initial contact made
+- `negotiating` — Discussing package/terms
+- `confirmed` — Agreement signed
+- `declined` — Sponsor declined
+- `cancelled` — Agreement cancelled
 
 ---
 
@@ -192,6 +205,21 @@ Public REST API for integrations.
 - [ ] OpenAPI documentation
 - [ ] Embeddable widgets
 - [ ] Outgoing webhooks
+
+---
+
+## Phase 9 — CRM & Emails v2
+
+**Status:** Planned
+
+Enhanced email and CRM capabilities.
+
+### Deliverables
+
+- [ ] Advanced email templates with visual editor
+- [ ] Email automation workflows
+- [ ] A/B testing for campaigns
+- [ ] Enhanced analytics and reporting
 
 ---
 
