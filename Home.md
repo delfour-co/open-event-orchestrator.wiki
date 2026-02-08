@@ -4,7 +4,7 @@ Welcome to the Open Event Orchestrator wiki!
 
 ## What is OEO?
 
-Open Event Orchestrator is an **all-in-one open-source platform** for managing conferences, meetups, and community events. It provides CFP management, scheduling, ticketing, CRM, budget tracking, and sponsoring — all unified in one place.
+Open Event Orchestrator is an **all-in-one open-source platform** for managing conferences, meetups, and community events. It provides CFP management, scheduling, ticketing, CRM, budget tracking, sponsoring, and a public API — all unified in one place.
 
 ## Quick Links
 
@@ -25,6 +25,7 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 | [CRM](CRM) | Contacts, segments, email campaigns |
 | [Budget](Budget) | Expenses, quotes, invoices, reimbursements |
 | [Sponsoring](Sponsoring) | Sponsors, packages, benefits, portal |
+| [API Reference](API-Reference) | REST API, webhooks, widgets |
 
 ## Features
 
@@ -37,18 +38,18 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 | **Budget** | Expense tracking, quotes, invoices, reimbursements | Complete |
 | **Journal** | Financial audit trail with export | Complete |
 | **Sponsoring** | Sponsor packages, pipeline, portal | Complete |
-| **API** | REST API for integrations | Planned |
+| **API** | REST API, webhooks, embeddable widgets | Complete |
 
 ## Current Version
 
-**v0.8.0** — Sponsoring Module
+**v0.9.0** — Public API
 
-- Sponsor management with organization-level sponsors
-- Sponsoring packages with tiers and benefits
-- Sponsor pipeline (prospect → confirmed)
-- Public sponsors page
-- Sponsor portal with token-based access
-- Team members per edition
+- REST API with Bearer token authentication
+- API key management (create, revoke, permissions)
+- OpenAPI 3.1 documentation at `/api/docs`
+- Postman collection export
+- Outgoing webhooks with HMAC signing
+- Embeddable widgets (schedule, speakers, tickets)
 
 See the [Roadmap](Roadmap) for detailed phase information.
 
@@ -59,7 +60,7 @@ See the [Roadmap](Roadmap) for detailed phase information.
 - **Backend**: PocketBase (SQLite)
 - **Payments**: Stripe
 - **Email**: Nodemailer (SMTP)
-- **Testing**: Vitest + Playwright (445 E2E tests, 97% coverage)
+- **Testing**: Vitest + Playwright (467 E2E tests, 98% coverage)
 - **CI/CD**: GitHub Actions
 
 ## Getting Help

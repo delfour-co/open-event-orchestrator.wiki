@@ -14,7 +14,7 @@ Open Event Orchestrator is developed in phases. Each phase delivers a complete, 
 | 5 | Budget & Finance | Complete |
 | 6 | Financial Journal | Complete |
 | 7 | Sponsoring | Complete |
-| 8 | API | Planned |
+| 8 | API | Complete |
 | 9 | CRM & Emails v2 | Planned |
 
 ---
@@ -194,17 +194,48 @@ Sponsor management, packages, and portal.
 
 ## Phase 8 — API
 
-**Status:** Planned
+**Status:** Complete (v0.9.0)
 
-Public REST API for integrations.
+Public REST API for integrations, webhooks, and embeddable widgets.
 
 ### Deliverables
 
-- [ ] REST API endpoints
-- [ ] API key authentication
-- [ ] OpenAPI documentation
-- [ ] Embeddable widgets
-- [ ] Outgoing webhooks
+- [x] REST API endpoints (organizations, events, editions, speakers, sessions, schedule)
+- [x] API key authentication with Bearer tokens
+- [x] Scoped permissions (organization, event, edition level)
+- [x] Rate limiting (configurable per key)
+- [x] OpenAPI 3.1 documentation at `/api/docs`
+- [x] Postman collection export at `/api/v1/postman.json`
+- [x] Outgoing webhooks with HMAC-SHA256 signing
+- [x] Webhook delivery tracking and retry
+- [x] Embeddable widgets (schedule, speakers, tickets)
+- [x] Admin UI for API keys and webhooks
+- [x] E2E tests (467 tests passing)
+
+### API Endpoints
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/v1` | API information |
+| `GET /api/v1/organizations` | List organizations |
+| `GET /api/v1/events` | List events |
+| `GET /api/v1/editions` | List editions |
+| `GET /api/v1/editions/{id}/speakers` | Edition speakers |
+| `GET /api/v1/editions/{id}/sessions` | Edition sessions |
+| `GET /api/v1/editions/{id}/schedule` | Full schedule |
+| `GET /api/v1/editions/{id}/ticket-types` | Ticket types |
+| `GET /api/v1/editions/{id}/sponsors` | Sponsors |
+
+### Webhook Events
+
+- `talk.submitted` — New CFP submission
+- `talk.accepted` — Talk accepted
+- `talk.rejected` — Talk rejected
+- `order.created` — New order created
+- `order.completed` — Order completed
+- `order.refunded` — Order refunded
+- `ticket.checked_in` — Ticket checked in
+- `sponsor.confirmed` — Sponsor confirmed
 
 ---
 
@@ -220,6 +251,8 @@ Enhanced email and CRM capabilities.
 - [ ] Email automation workflows
 - [ ] A/B testing for campaigns
 - [ ] Enhanced analytics and reporting
+- [ ] Slack/Discord integration
+- [ ] Event bus for internal events
 
 ---
 
