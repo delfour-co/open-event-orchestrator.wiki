@@ -1,6 +1,6 @@
 # Planning Module
 
-The planning module manages event schedules, including rooms, tracks, time slots, and sessions.
+The planning module manages event schedules, including rooms, tracks, time slots, sessions, and drag & drop scheduling.
 
 ## Overview
 
@@ -9,7 +9,8 @@ The planning module manages event schedules, including rooms, tracks, time slots
 - **Slots** — Time windows in specific rooms
 - **Sessions** — Scheduled activities (talks, workshops, breaks)
 - **Staff Assignments** — Team members assigned to rooms
-- **Public Schedule** — Viewer with export options
+- **Public Schedule** — Viewer with export options (iCal, JSON)
+- **Drag & Drop** — Visual session rearrangement
 
 ## Entities
 
@@ -112,6 +113,32 @@ Scheduled activity.
 | `/api/schedule/[editionSlug]/json` | JSON export |
 | `/api/schedule/[editionSlug]/ical` | iCal export |
 
+## Drag & Drop
+
+The schedule grid supports drag & drop for easy session rearrangement.
+
+### Features
+
+- **Drag Sessions** — Sessions can be dragged from their current slot to another
+- **Move to Empty Slot** — Drop a session on an empty slot to move it
+- **Swap Sessions** — Drop a session on an occupied slot to swap the two
+- **Visual Feedback** — Drag handles and drop indicators show valid targets
+- **Keyboard Accessible** — Sessions can also be edited via click/Enter key
+
+### Server Actions
+
+| Action | Description |
+|--------|-------------|
+| `moveSession` | Move session to an empty slot |
+| `swapSessions` | Swap two sessions between slots |
+
+### Visual Indicators
+
+- **Grip Handle** — `GripVertical` icon indicates draggable sessions
+- **Drop Zone** — Empty slots highlight when a valid drop target
+- **Swap Indicator** — Occupied slots show "Swap" label when hovering
+- **Opacity** — Dragged session becomes semi-transparent during drag
+
 ## Export Formats
 
 ### iCal
@@ -134,5 +161,21 @@ Complete schedule data:
 2. Create Tracks (optional themes)
 3. Create Time Slots (room × date × time)
 4. Create/Import Sessions (link to CFP talks)
-5. Assign Staff (optional)
-6. Publish Edition (make schedule public)
+5. Drag & Drop to rearrange (optional)
+6. Assign Staff (optional)
+7. Publish Edition (make schedule public)
+
+## Integration with CFP
+
+The planning module integrates with CFP:
+
+1. **Available Talks** — Lists accepted/confirmed talks not yet scheduled
+2. **Session Creation** — Links a talk to a slot
+3. **Speaker Display** — Shows speaker info in schedule
+4. **Talk Status** — Scheduling a talk may update its status
+
+## Related Pages
+
+- [CFP](CFP)
+- [Core](Core)
+- [Architecture](Architecture)

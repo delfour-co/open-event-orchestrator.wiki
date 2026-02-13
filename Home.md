@@ -19,25 +19,28 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 | Module | Description |
 |--------|-------------|
 | [Core](Core) | Organization, Event, Edition, TeamMember entities |
-| [CFP](CFP) | Speaker submissions, reviews, notifications |
-| [Planning](Planning) | Schedule with rooms, tracks, sessions |
-| [Billing](Billing) | Ticketing, Stripe payments, QR check-in |
+| [CFP](CFP) | Speaker submissions, reviews, notifications, agents |
+| [Planning](Planning) | Schedule with rooms, tracks, sessions, drag & drop |
+| [Billing](Billing) | Ticketing, Stripe payments, QR check-in, scanner PWA |
 | [CRM](CRM) | Contacts, segments, email campaigns |
 | [Budget](Budget) | Expenses, quotes, invoices, reimbursements |
 | [Sponsoring](Sponsoring) | Sponsors, packages, benefits, portal |
-| [API Reference](API-Reference) | REST API, webhooks, widgets |
+| [Settings](Settings) | SMTP, Stripe, Slack, integrations dashboard |
+| [API Reference](API-Reference) | REST API, webhooks, widgets, event bus |
 
 ## Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| **CFP** | Call for Papers with reviews and speaker portal | Complete |
-| **Planning** | Schedule builder with rooms, tracks, and sessions | Complete |
+| **CFP** | Call for Papers with reviews, agents, and speaker portal | Complete |
+| **Planning** | Schedule builder with rooms, tracks, drag & drop | Complete |
 | **Ticketing** | Ticket sales, Stripe payments, QR check-in | Complete |
+| **Scanner PWA** | Offline-capable mobile scanner with sync | Complete |
 | **CRM** | Contact management, segments, email campaigns | Complete |
 | **Budget** | Expense tracking, quotes, invoices, reimbursements | Complete |
 | **Journal** | Financial audit trail with export | Complete |
 | **Sponsoring** | Sponsor packages, pipeline, portal | Complete |
+| **Settings** | Integrations dashboard, SMTP, Stripe, Slack | Complete |
 | **API** | REST API, webhooks, embeddable widgets | Complete |
 
 ## Current Version
@@ -50,6 +53,8 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 - Postman collection export
 - Outgoing webhooks with HMAC signing
 - Embeddable widgets (schedule, speakers, tickets)
+- Check-in Control Tower for field staff monitoring
+- Offline-capable scanner PWA with background sync
 
 See the [Roadmap](Roadmap) for detailed phase information.
 
@@ -60,7 +65,7 @@ See the [Roadmap](Roadmap) for detailed phase information.
 - **Backend**: PocketBase (SQLite)
 - **Payments**: Stripe
 - **Email**: Nodemailer (SMTP)
-- **Testing**: Vitest + Playwright (467 E2E tests, 98% coverage)
+- **Testing**: Vitest + Playwright
 - **CI/CD**: GitHub Actions
 
 ## Getting Help
