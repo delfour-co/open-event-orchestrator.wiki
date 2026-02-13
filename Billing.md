@@ -8,6 +8,7 @@ The billing module handles ticket sales, payment processing, order management, a
 - **Order Management** — Create, complete, cancel, refund orders
 - **Payment Integration** — Stripe Checkout for paid tickets
 - **Ticket Generation** — QR codes for digital tickets
+- **Visual Ticket Customization** — Custom colors, logo, PDF export
 - **Check-in System** — Validate and scan tickets at the event
 - **Check-in Control Tower** — Real-time monitoring of field scanners
 - **Mobile Scanner PWA** — Offline-capable scanning app
@@ -252,6 +253,42 @@ Staff scans QR code / enters ticket number
 → Record check-in time and staff
 → Display confirmation
 ```
+
+## Visual Ticket Customization
+
+Customize the appearance of digital tickets with colors, logo, and display options.
+
+### Admin Route
+
+| Route | Description |
+|-------|-------------|
+| `/admin/billing/[editionSlug]/design` | Ticket design customization |
+
+### Customization Options
+
+| Option | Description |
+|--------|-------------|
+| `primaryColor` | Main brand color (default: #3B82F6) |
+| `backgroundColor` | Ticket background (default: #FFFFFF) |
+| `textColor` | Text color (default: #1F2937) |
+| `accentColor` | Accent/highlight color (default: #10B981) |
+| `logoUrl` | Custom logo URL |
+| `showVenue` | Toggle venue display |
+| `showDate` | Toggle date display |
+| `showQrCode` | Toggle QR code display |
+
+### Features
+
+- **Live Preview** — Real-time preview as you customize
+- **Color Picker** — Visual color selection for all colors
+- **Logo Upload** — Upload custom logo for tickets
+- **PDF Export** — Download tickets as branded PDF
+
+### API Endpoint
+
+| Route | Method | Description |
+|-------|--------|-------------|
+| `/api/tickets/[ticketId]/pdf` | GET | Download ticket as PDF |
 
 ## Free Tickets
 

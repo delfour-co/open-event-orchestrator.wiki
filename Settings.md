@@ -7,6 +7,7 @@ The settings module provides global application configuration for integrations, 
 - **SMTP Configuration** — Email delivery settings
 - **Stripe Configuration** — Payment processing settings
 - **Slack Configuration** — Team notifications
+- **Discord Configuration** — Team notifications
 - **Integrations Dashboard** — Overview of all third-party services
 
 ## Routes
@@ -16,6 +17,7 @@ The settings module provides global application configuration for integrations, 
 | `/admin/settings` | SMTP configuration |
 | `/admin/settings/integrations` | Integrations dashboard |
 | `/admin/settings/stripe` | Stripe configuration |
+| `/admin/settings/discord` | Discord configuration |
 
 ## Integrations Dashboard
 
@@ -35,7 +37,7 @@ The dashboard provides a unified view of all service connections.
 | SMTP | Email delivery | Available |
 | Stripe | Payment processing | Available |
 | Slack | Team notifications | Available |
-| Discord | Team notifications | Coming soon |
+| Discord | Team notifications | Available |
 | Webhooks | External notifications | Available |
 
 ### Status Types
@@ -138,6 +140,49 @@ Team notification settings.
 1. Create incoming webhook in Slack
 2. Copy webhook URL
 3. Paste in settings and enable
+
+## Discord Configuration
+
+Team notification settings for Discord servers.
+
+### Settings
+
+| Field | Default |
+|-------|---------|
+| `discordWebhookUrl` | (empty) |
+| `discordEnabled` | false |
+| `discordBotUsername` | Open Event Orchestrator |
+
+### Supported Notifications
+
+| Event | Description |
+|-------|-------------|
+| `order.paid` | New ticket order completed |
+| `order.refunded` | Order refunded |
+| `ticket.checked_in` | Attendee checked in |
+| `talk.submitted` | New CFP submission |
+| `talk.status_changed` | Talk accepted/rejected |
+| `member.invited` | Team member invited |
+| `member.joined` | Team member joined |
+| `sponsor.confirmed` | Sponsor confirmed |
+| `schedule.published` | Schedule published |
+| `campaign.sent` | Email campaign sent |
+
+### Setup
+
+1. Create a webhook in your Discord server (Server Settings > Integrations > Webhooks)
+2. Copy the webhook URL
+3. Paste in settings at `/admin/settings/discord`
+4. Optionally customize the bot username
+5. Test connection and enable
+
+### Discord Embeds
+
+Notifications use Discord rich embeds with:
+- Color-coded by event type (green for success, red for errors)
+- Event details in fields
+- Timestamps
+- Links to relevant admin pages
 
 ## API Reference
 

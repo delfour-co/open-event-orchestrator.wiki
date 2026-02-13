@@ -174,6 +174,40 @@ The planning module integrates with CFP:
 3. **Speaker Display** — Shows speaker info in schedule
 4. **Talk Status** — Scheduling a talk may update its status
 
+## Attendee Mobile PWA
+
+A Progressive Web App for attendees to view the schedule and manage their personal agenda.
+
+### Features
+
+- **PWA Installable** — Works on mobile devices as standalone app
+- **Offline Support** — View cached schedule without internet
+- **Personal Agenda** — Favorite sessions to build your own schedule
+- **Track Filter** — Filter sessions by track
+- **Day Selector** — Navigate between event days
+
+### Route
+
+| Route | Description |
+|-------|-------------|
+| `/app/[editionSlug]` | Attendee schedule view |
+
+### UI Features
+
+- Day tabs for multi-day events
+- Track filter pills (colored badges)
+- Session cards with title, time, room, speakers
+- Heart icon to favorite sessions
+- "My Agenda" view showing only favorites
+- Offline banner when viewing cached data
+
+### Schedule Cache
+
+Sessions are cached in IndexedDB for offline viewing:
+- Download schedule for offline access
+- Store favorites locally
+- Sync when back online
+
 ## Related Pages
 
 - [CFP](CFP)
