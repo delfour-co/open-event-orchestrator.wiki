@@ -11,6 +11,7 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 - [Getting Started](Getting-Started)
 - [Architecture](Architecture)
 - [Development Guide](Development-Guide)
+- [Database Seeding](Database-Seeding)
 - [API Reference](API-Reference)
 - [Roadmap](Roadmap)
 
@@ -20,11 +21,13 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 |--------|-------------|
 | [Core](Core) | Organization, Event, Edition, TeamMember, Quick Setup Wizard |
 | [CFP](CFP) | Speaker submissions, reviews, notifications, agents |
-| [Planning](Planning) | Schedule with rooms, tracks, sessions, drag & drop, attendee PWA |
+| [Planning](Planning) | Schedule with rooms, tracks, sessions, drag & drop |
 | [Billing](Billing) | Ticketing, Stripe payments, QR check-in, scanner PWA, visual tickets |
+| [Attendee App](Attendee-App) | Mobile PWA with schedule, favorites, speakers, ticket lookup, feedback |
 | [CRM](CRM) | Contacts, segments, email campaigns |
 | [Budget](Budget) | Expenses, quotes, invoices, reimbursements |
 | [Sponsoring](Sponsoring) | Sponsors, packages, benefits, portal |
+| [Reporting](Reporting) | Dashboards, KPIs, alerts, automated reports |
 | [Settings](Settings) | SMTP, Stripe, Slack, Discord, integrations dashboard |
 | [API Reference](API-Reference) | REST API, webhooks, widgets, event bus |
 
@@ -36,12 +39,13 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 | **Planning** | Schedule builder with rooms, tracks, drag & drop | Complete |
 | **Ticketing** | Ticket sales, Stripe payments, QR check-in | Complete |
 | **Scanner PWA** | Offline-capable mobile scanner with sync | Complete |
-| **Attendee PWA** | Mobile schedule with personal agenda | Complete |
+| **Attendee PWA** | Mobile schedule with personal agenda and feedback | Complete |
 | **Visual Tickets** | Customizable ticket design with PDF export | Complete |
 | **CRM** | Contact management, segments, email campaigns | Complete |
 | **Budget** | Expense tracking, quotes, invoices, reimbursements | Complete |
 | **Journal** | Financial audit trail with export | Complete |
 | **Sponsoring** | Sponsor packages, pipeline, portal | Complete |
+| **Reporting** | Dashboards, alerts, automated reports | Complete |
 | **Settings** | Integrations: SMTP, Stripe, Slack, Discord | Complete |
 | **API** | REST API, webhooks, embeddable widgets | Complete |
 | **Quick Setup** | Wizard to create Organization → Event → Edition | Complete |
@@ -57,10 +61,11 @@ Open Event Orchestrator is an **all-in-one open-source platform** for managing c
 - Embeddable widgets (schedule, speakers, tickets)
 - Check-in Control Tower for field staff monitoring
 - Offline-capable scanner PWA with background sync
-- Attendee mobile PWA with favorites
+- Attendee mobile PWA with favorites and feedback
 - Visual ticket customization with PDF export
 - Discord integration for notifications
 - Quick Setup Wizard for fast event creation
+- Reporting dashboards with alerts and automated reports
 
 See the [Roadmap](Roadmap) for detailed phase information.
 
