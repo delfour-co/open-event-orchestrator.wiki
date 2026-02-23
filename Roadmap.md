@@ -15,6 +15,7 @@ Open Event Orchestrator is developed in phases. Each phase delivers a complete, 
 | 6 | Financial Journal | Complete |
 | 7 | Sponsoring | Complete |
 | 8 | API | Complete |
+| 8.5 | Payments & Invoice Compliance (v1.0.5) | Complete |
 | 9 | CRM & Emails v2 | Planned |
 
 ---
@@ -236,6 +237,31 @@ Public REST API for integrations, webhooks, and embeddable widgets.
 - `order.refunded` — Order refunded
 - `ticket.checked_in` — Ticket checked in
 - `sponsor.confirmed` — Sponsor confirmed
+
+---
+
+## v1.0.5 — Payments & Invoice Compliance
+
+**Status:** Complete
+
+Payment provider abstraction, HelloAsso integration, French-compliant invoicing, and legal documents editor.
+
+### Deliverables
+
+- [x] Payment provider abstraction layer (Stripe, HelloAsso, None)
+- [x] HelloAsso integration with OAuth2 token lifecycle
+- [x] Checkout abstraction with billing address and PO number
+- [x] PDF invoices with French legal mandatory mentions (SIRET, TVA, RCS)
+- [x] PDF credit notes referencing original invoice
+- [x] VAT reverse charge for intracommunity sponsors
+- [x] Sequential invoice numbering (F-YYYY-NNNNNN, SPO-YYYYMMDD-XXXXXX)
+- [x] Webhook idempotence (processed_payment_events collection)
+- [x] Invoice PDF archival in PocketBase
+- [x] Legal documents editor (Markdown + live preview)
+- [x] Template generation with organization data
+- [x] Legal consent checkboxes on ticket and sponsor checkout
+- [x] E2E payment flow tests
+- [x] Payment integration documentation
 
 ---
 

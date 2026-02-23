@@ -1,19 +1,115 @@
 # Billing Module
 
-The billing module handles ticket sales, payment processing, order management, and check-in functionality for event editions.
+The billing module handles ticket sales, payment processing, order management, invoicing, and check-in functionality for event editions.
 
 ## Overview
 
 - **Ticket Types** — Configure tiers with pricing, quantities, and sales windows
 - **Order Management** — Create, complete, cancel, refund orders
-- **Payment Integration** — Stripe Checkout for paid tickets
+- **Payment Providers** — Stripe, HelloAsso, or None (free tickets only)
+- **Invoice Generation** — PDF invoices with French legal compliance
 - **Ticket Generation** — QR codes for digital tickets
 - **Visual Ticket Customization** — Custom colors, logo, PDF export
 - **Check-in System** — Validate and scan tickets at the event
 - **Check-in Control Tower** — Real-time monitoring of field scanners
 - **Mobile Scanner PWA** — Offline-capable scanning app
-- **Email Notifications** — Order confirmations and refunds
+- **Email Notifications** — Order confirmations, invoices, and refunds
+- **Legal Documents** — Terms of Sale, Code of Conduct, Privacy Policy
 - **Waitlist** — Queue for sold-out tickets
+
+## Payment Provider Abstraction
+
+The billing module uses a provider abstraction layer, allowing easy switching between payment providers per edition.
+
+### Supported Providers
+
+| Provider | Type | Configuration |
+|----------|------|---------------|
+| **Stripe** | Online payments | API keys in `.env` + Admin UI |
+| **HelloAsso** | French associations | Admin UI only (OAuth2) |
+| **None** | Free tickets only | No configuration needed |
+
+### Provider Interface
+
+All providers implement `PaymentProvider`:
+
+```typescript
+interface PaymentProvider {
+  createCheckoutSession(params): Promise<CheckoutResult>
+  handleWebhook(request): Promise<WebhookResult>
+  createRefund(paymentId, amount?): Promise<RefundResult>
+  getPaymentDetails(paymentId): Promise<PaymentDetails>
+}
+```
+
+### Stripe Integration
+
+1. Get test API keys from [Stripe Dashboard](https://dashboard.stripe.com/test/apikeys)
+2. Add to `.env`:
+   ```env
+   STRIPE_SECRET_KEY=sk_test_...
+   STRIPE_WEBHOOK_SECRET=whsec_...
+   PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+   ```
+3. Enable in Admin UI: Settings → Payment Provider → Stripe
+4. Use Stripe CLI for local webhook forwarding:
+   ```bash
+   docker compose --profile stripe up
+   ```
+5. Test card: `4242 4242 4242 4242` (any future expiry, any CVC)
+
+### HelloAsso Integration
+
+1. Create app at [HelloAsso Partner Portal](https://admin.helloasso.com)
+2. Configure in Admin UI: Settings → Payment Provider → HelloAsso
+   - Client ID and Client Secret
+   - Organization Slug
+   - API Base URL (`https://api.helloasso-sandbox.com` for testing)
+3. OAuth2 tokens are managed automatically with refresh
+
+### Webhook Handling
+
+- All webhooks route to `/api/billing/webhook`
+- Idempotence via `processed_payment_events` collection
+- Sponsor webhooks identified by `metadata.type === 'sponsor_package'`
+
+## Invoice Generation
+
+### PDF Invoices
+
+French-compliant PDF invoices generated with `pdf-lib`:
+
+- Sequential numbering: `F-YYYY-NNNNNN` (tickets), `SPO-YYYYMMDD-XXXXXX` (sponsors)
+- Mandatory mentions: SIRET, TVA intracommunautaire, RCS
+- Billing address and PO number support
+- VAT reverse charge for intracommunity sponsors
+- Invoice PDF archival in PocketBase
+
+### Credit Notes
+
+- Generated on refund with reference to original invoice
+- Sequential numbering: `AV-YYYY-NNNNNN`
+- Same legal compliance as invoices
+
+## Legal Documents
+
+### Editor
+
+Dedicated page at `/admin/editions/[editionSlug]/settings/legal-documents`:
+
+- Drive-style card view showing document status
+- Split Markdown editor with live preview
+- Template generation pre-filled with organization data
+- Three document types:
+  - **Terms of Sale** — Required for paid tickets
+  - **Code of Conduct** — Event rules and behavior policy
+  - **Privacy Policy** — GDPR-compliant data handling
+
+### Consent
+
+- Legal consent checkboxes on ticket checkout pages
+- Legal consent checkboxes on sponsor checkout pages
+- Links to full document text
 
 ## Entities
 
@@ -51,8 +147,13 @@ Customer purchase.
 | `status` | enum | pending, paid, cancelled, refunded |
 | `totalAmount` | number | Amount in cents |
 | `currency` | string | Currency code |
-| `stripeSessionId` | string | Stripe Checkout session |
-| `stripePaymentIntentId` | string | Stripe payment intent |
+| `paymentProvider` | string | stripe, helloasso, none |
+| `paymentSessionId` | string | Provider checkout session ID |
+| `paymentIntentId` | string | Provider payment reference |
+| `billingAddress` | json | Billing address fields |
+| `purchaseOrderNumber` | string | Customer PO number |
+| `invoiceNumber` | string | Sequential invoice number |
+| `invoicePdfUrl` | string | Archived invoice PDF URL |
 | `paidAt` | Date | Payment timestamp |
 | `cancelledAt` | Date | Cancellation timestamp |
 
@@ -75,24 +176,6 @@ Individual ticket issued after payment.
 | `checkedInAt` | Date | Check-in timestamp |
 | `checkedInBy` | string | Staff user ID |
 
-### Waitlist Entry
-
-Queue for sold-out tickets.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Unique identifier |
-| `editionId` | FK | Edition |
-| `ticketTypeId` | FK | Ticket type |
-| `email` | string | Contact email |
-| `firstName` | string | First name |
-| `lastName` | string | Last name |
-| `status` | enum | waiting, notified, converted, expired |
-| `position` | number | Queue position |
-| `notifiedAt` | Date | Notification sent |
-| `notificationExpiresAt` | Date | Expiration (default 48h) |
-| `convertedOrderId` | FK | Resulting order |
-
 ## Order Status Flow
 
 ```
@@ -101,9 +184,9 @@ pending → paid → refunded
 cancelled
 ```
 
-- `pending` → `paid` — Successful payment
+- `pending` → `paid` — Successful payment (or immediate for free tickets)
 - `pending` → `cancelled` — Cancellation or timeout
-- `paid` → `refunded` — Refund processed
+- `paid` → `refunded` — Refund processed via provider
 
 ## Routes
 
@@ -112,7 +195,7 @@ cancelled
 | Route | Description |
 |-------|-------------|
 | `/tickets/[editionSlug]` | Ticket selection |
-| `/tickets/[editionSlug]/checkout` | Checkout form |
+| `/tickets/[editionSlug]/checkout` | Checkout form with billing address |
 | `/tickets/[editionSlug]/confirmation` | Order confirmation |
 
 ### Admin Routes
@@ -124,6 +207,8 @@ cancelled
 | `/admin/billing/[editionSlug]/checkin` | Check-in Control Tower |
 | `/admin/billing/[editionSlug]/checkin/stats` | Detailed check-in statistics |
 | `/admin/billing/[editionSlug]/settings` | Ticket type management |
+| `/admin/billing/[editionSlug]/design` | Ticket design customization |
+| `/admin/editions/[editionSlug]/settings/legal-documents` | Legal documents editor |
 
 ### Scanner PWA Routes
 
@@ -136,168 +221,11 @@ cancelled
 
 | Route | Method | Description |
 |-------|--------|-------------|
-| `/api/billing/webhook` | POST | Stripe webhook handler |
+| `/api/billing/webhook` | POST | Payment webhook handler (Stripe + HelloAsso) |
 | `/api/scan/tickets` | GET | Download tickets for offline cache |
 | `/api/scan/tickets/updates` | GET | Get ticket status updates |
 | `/api/scan/checkin` | POST | Check in a ticket |
-
-## Billing Dashboard
-
-The billing dashboard (`/admin/billing/[editionSlug]`) displays:
-
-- Revenue and order statistics
-- Ticket types with stock levels
-- **Quick access URLs** with copy buttons:
-  - Public tickets page: `/tickets/[slug]`
-  - Scanner PWA: `/scan/[editionId]`
-
-## Check-in Control Tower
-
-The check-in page (`/admin/billing/[editionSlug]/checkin`) serves as a control center for event check-in operations.
-
-### Left Column — Scanner Station
-
-- Mode toggle: Manual entry or QR scanner
-- Manual ticket number input
-- QR code scanning with camera
-- Success/error feedback
-
-### Right Column — Live Dashboard
-
-- **Global Stats**: Total checked in, active scanners count, progress percentage
-- **Field Scanners**: List of staff members scanning tickets with:
-  - Name
-  - Number of scans
-  - Last activity time
-- **Recent Activity**: Live feed of the last 15 check-ins with:
-  - Attendee name
-  - Ticket number
-  - Check-in time
-  - Scanner name
-
-### Features
-
-- Auto-refresh every 10 seconds
-- Manual refresh button
-- Real-time monitoring of field staff activity
-
-## Mobile Scanner PWA
-
-A Progressive Web App for scanning tickets with offline support.
-
-### Features
-
-- **PWA installable** — Works on mobile devices as standalone app
-- **QR scanning** — Uses html5-qrcode for automatic camera scanning
-- **Offline mode** — Cache tickets locally for scanning without internet
-- **Background sync** — Automatic bidirectional sync every 15 seconds:
-  - Upload pending check-ins to server
-  - Download ticket status updates from other scanners
-- **Real-time stats** — Expected tickets, scanned count, errors
-- **Visual feedback** — Green/red indicators for valid/invalid tickets
-
-### Offline Flow
-
-1. Staff downloads tickets for caching (requires online)
-2. Scans tickets offline — stored in IndexedDB
-3. Pending check-ins queued for sync
-4. Background sync every 15 seconds (when online):
-   - Uploads pending check-ins to server
-   - Fetches ticket status updates from other scanners
-   - Updates local cache to avoid duplicate check-ins
-
-### Architecture
-
-```
-src/lib/features/billing/services/
-├── ticket-cache-service.ts    # IndexedDB ticket cache
-└── offline-sync-service.ts    # Sync queue management
-
-src/routes/scan/
-├── +layout.svelte             # PWA layout with online/offline status
-├── +page.svelte               # Edition selector
-└── [editionId]/+page.svelte   # Scanner interface
-
-static/
-├── manifest.json              # PWA manifest
-└── sw.js                      # Service worker
-```
-
-## Stripe Integration
-
-### Checkout Flow
-
-1. User selects tickets
-2. Submit checkout form
-3. Create pending order
-4. Create Stripe Checkout session
-5. Redirect to Stripe
-6. Payment completed
-7. Webhook received
-8. Complete order and generate tickets
-9. Send confirmation email
-
-### Webhook Events
-
-- `checkout.session.completed` — Complete order
-- `checkout.session.expired` — Cancel pending order
-
-## Check-in Flow
-
-```
-Staff scans QR code / enters ticket number
-→ Parse ticket number from QR JSON
-→ Validate ticket exists and matches edition
-→ Check status is 'valid'
-→ Update status to 'used'
-→ Record check-in time and staff
-→ Display confirmation
-```
-
-## Visual Ticket Customization
-
-Customize the appearance of digital tickets with colors, logo, and display options.
-
-### Admin Route
-
-| Route | Description |
-|-------|-------------|
-| `/admin/billing/[editionSlug]/design` | Ticket design customization |
-
-### Customization Options
-
-| Option | Description |
-|--------|-------------|
-| `primaryColor` | Main brand color (default: #3B82F6) |
-| `backgroundColor` | Ticket background (default: #FFFFFF) |
-| `textColor` | Text color (default: #1F2937) |
-| `accentColor` | Accent/highlight color (default: #10B981) |
-| `logoUrl` | Custom logo URL |
-| `showVenue` | Toggle venue display |
-| `showDate` | Toggle date display |
-| `showQrCode` | Toggle QR code display |
-
-### Features
-
-- **Live Preview** — Real-time preview as you customize
-- **Color Picker** — Visual color selection for all colors
-- **Logo Upload** — Upload custom logo for tickets
-- **PDF Export** — Download tickets as branded PDF
-
-### API Endpoint
-
-| Route | Method | Description |
-|-------|--------|-------------|
 | `/api/tickets/[ticketId]/pdf` | GET | Download ticket as PDF |
-
-## Free Tickets
-
-For free tickets (price = 0):
-
-1. Create pending order
-2. Immediately complete (no Stripe)
-3. Generate tickets with QR codes
-4. Send confirmation email
 
 ## PocketBase Collections
 
@@ -309,14 +237,7 @@ For free tickets (price = 0):
 | `billing_tickets` | Individual tickets with QR |
 | `waitlist_entries` | Waitlist for sold-out tickets |
 | `promo_codes` | Promotional discount codes |
-
-## Environment Variables
-
-```env
-STRIPE_SECRET_KEY=sk_test_...
-STRIPE_WEBHOOK_SECRET=whsec_...
-PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
-```
+| `processed_payment_events` | Webhook idempotence tracking |
 
 ## Testing
 
@@ -324,13 +245,16 @@ PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
 
 - Domain entity validation (Zod schemas)
 - Use case workflows
-- Price calculations
-- Status transitions
+- Price calculations and invoice numbering
+- PDF generation (invoices, credit notes)
+- Payment provider abstraction
+- Webhook idempotence
 
 ### E2E Tests
 
 - Free ticket checkout flow
-- Paid ticket checkout flow (mocked Stripe)
+- Paid ticket checkout UI
+- Sponsor checkout UI
 - Order management (cancel, refund)
 - Check-in Control Tower functionality
 - Scanner PWA functionality
@@ -347,3 +271,4 @@ pnpm test:e2e tests/e2e/scan.spec.ts       # Scanner PWA tests
 - [Architecture](Architecture)
 - [Core](Core)
 - [API Reference](API-Reference)
+- [Sponsoring](Sponsoring)
